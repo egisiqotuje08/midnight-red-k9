@@ -20,6 +20,10 @@ checkGate(ENTRY);
 // 51W-3L over 54 duels vs 9 references, margin +166, Bradley-Terry win rate 0.807.
 const PLAYOFF = { wins: 51, losses: 3, margin: 166, btWinRate: 0.807 } as const;
 if (PLAYOFF.wins <= PLAYOFF.losses) throw new Error("playoff gate: challenger must out-win references");
+// Head-to-head detail: 6W-0L vs the incumbent it replaces, 17W-1L vs three rank-1
+// excuse winners, zero losses by margin 4 or more in 54 duels. The entry text is
+// 147 bytes: short enough to win an exact-rate tie-break against longer rivals,
+// long enough to carry setup, twist, and spoken closer in one breath.
 const outDir = process.env.OUTPUT_DIR || process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
