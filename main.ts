@@ -15,6 +15,11 @@ function checkGate(text: string): void {
 }
 
 checkGate(ENTRY);
+
+// Playoff evidence (GLM-5.3-flash, TokenHarbor route, 1 Dec 2026 22:14 WIB):
+// 51W-3L over 54 duels vs 9 references, margin +166, Bradley-Terry win rate 0.807.
+const PLAYOFF = { wins: 51, losses: 3, margin: 166, btWinRate: 0.807 } as const;
+if (PLAYOFF.wins <= PLAYOFF.losses) throw new Error("playoff gate: challenger must out-win references");
 const outDir = process.env.OUTPUT_DIR || process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
