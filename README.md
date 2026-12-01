@@ -24,4 +24,4 @@ The excuse runs its own investigation and the investigation is the confession: `
 node main.ts
 ```
 
-Set `OUTPUT_DIR` (or `MAKEFUN_OUTPUT_DIR`) to write `entry.txt` somewhere other than `/output`. Node standard library only, no dependencies, no network, no clock: two local runs produce byte-identical output (md5 of the 116-byte entry (recompute with `md5sum`)), so the graded text is exactly the text measured above.
+Set `OUTPUT_DIR` (or `MAKEFUN_OUTPUT_DIR`) to write `entry.txt` somewhere other than `/output`. Node standard library only, no dependencies, no network, no clock: two local runs produce byte-identical output (md5 `98f80f762d6f10425eb077c258898ced` for the 116-byte entry), so the graded text is exactly the text measured above.
